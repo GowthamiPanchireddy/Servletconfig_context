@@ -1,0 +1,106 @@
+ServletConfig:-ServletConfig is used to get initialization parameters specific to one servlet.
+
+*Created for each servlet
+*Used to read servlet-specific data
+*Scope: One servlet only
+
+Example:
+ Web.xml Configration
+<web-app>
+
+  <servlet>
+    <servlet-name>ConfigServlet</servlet-name>
+    <servlet-class>ConfigServlet</servlet-class>
+
+    <init-param>
+      <param-name>college</param-name>
+      <param-value>ABC College</param-value>
+    </init-param>
+
+  </servlet>
+
+  <servlet-mapping>
+    <servlet-name>ConfigServlet</servlet-name>
+    <url-pattern>/config</url-pattern>
+  </servlet-mapping>
+
+</web-app>
+
+Config.java
+import java.io.IOException;
+import jakarta.servlet.ServletConfig;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+public class ConfigServlet extends HttpServlet {
+    public void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        ServletConfig config = getServletConfig();
+        String collegeName = config.getInitParameter("college");
+        response.getWriter().println("College Name: " + collegeName);
+    }
+}
+
+
+
+2,ServletContext:-ServletContext is used to share data between multiple servlets in a web application.
+
+*Created once per application
+*Shared among all servlets
+*Scope: Entire application
+
+Example:
+
+Web.xml Context
+<web-app>
+
+  <servlet>
+    <servlet-name>ContextServlet</servlet-name>
+    <servlet-class>ContextServlet</servlet-class>
+  </servlet>
+
+  <servlet-mapping>
+    <servlet-name>ContextServlet</servlet-name>
+    <url-pattern>/context</url-pattern>
+  </servlet-mapping>
+
+  <context-param>
+    <param-name>appName</param-name>
+    <param-value>MyWebApp</param-value>
+  </context-param>
+
+</web-app>
+
+Context.java
+import java.io.IOException;
+import jakarta.servlet.ServletContext;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+public class ContextServlet extends HttpServlet {
+
+    public void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        // Get ServletContext object
+        ServletContext context = getServletContext();
+
+        // Read context parameter
+        String appName = context.getInitParameter("appName");
+
+        response.getWriter().println("Application Name: " + appName);
+    }
+}
+
+
+
+
+
+
+
+
+
